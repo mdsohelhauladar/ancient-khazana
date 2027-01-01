@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editorial Desk | Ancient Khazana</title>
+<style>
+:root{--bg:#f1eee5;--paper:#faf8f1;--ink:#172a23;--muted:#68766c;--line:#d8d2c4;--green:#102923;--accent:#bdae86}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,-apple-system,sans-serif}.top{background:var(--green);color:#f4f1e8;padding:15px 20px}.wrap{max-width:1100px;margin:auto;padding:24px 18px}.top a{color:#e8e4d7;text-decoration:none}.intro{padding:25px 0}.intro h1{font:500 clamp(36px,6vw,58px)/1 Georgia,serif;margin:10px 0}.intro p{color:var(--muted);line-height:1.8;max-width:700px}.notice{background:#e5e8dd;border-left:3px solid var(--accent);padding:15px;line-height:1.7;font-size:12px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:var(--paper);border:1px solid var(--line);padding:22px}.panel h2{font:26px Georgia,serif;margin:0 0 18px}label{display:block;font-size:11px;font-weight:700;margin:14px 0 6px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:white;color:#172a23;font:13px system-ui}textarea{min-height:115px;resize:vertical}.small{font-size:11px;color:var(--muted);line-height:1.7}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}button{border:1px solid var(--green);padding:12px 15px;background:transparent;color:var(--green);font-weight:700;font-size:11px;cursor:pointer}button.primary{background:var(--green);color:white}.preview{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;line-height:1.8}.preview h3{font:30px Georgia,serif}.saved{margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}.saved button{margin:5px 5px 0 0}.footer{padding:20px;color:var(--muted);font-size:11px}@media(max-width:760px){.grid{grid-template-columns:1fr}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap" style="padding:0 18px"><a href="index.html">← ANCIENT KHAZANA</a>　 /　 EDITORIAL DESK</div></div>
+<main class="wrap">
+<section class="intro"><div style="letter-spacing:.2em;font-size:10px;color:#8b7950;font-weight:700">CONTENT WORKSPACE · BETA</div><h1>Your Editorial Desk.</h1><p>এখানে নিজের আর্টিকেলের খসড়া তৈরি, প্রিভিউ, সংরক্ষণ এবং HTML ফাইল হিসেবে ডাউনলোড করতে পারবে।</p></section>
+<div class="notice"><b>গুরুত্বপূর্ণ:</b> এটি আপাতত ব্যক্তিগত ব্রাউজার-ভিত্তিক খসড়া তৈরির টুল—এখানে এখনো নিরাপদ লগইন, অনলাইন ডেটাবেস বা সরাসরি Publish সুবিধা নেই। খসড়া এই ব্রাউজারেই থাকবে। ওয়েবসাইটে প্রকাশের আগে সোর্স যাচাই ও সম্পাদকীয় অনুমোদন প্রয়োজন। নিরাপদ Admin Login ও online publishing পরের ধাপে backend যুক্ত করে তৈরি করব। এই পেজে সংবেদনশীল তথ্য বা পাসওয়ার্ড লিখবে না।</div>
+<div class="grid">
+<section class="panel"><h2>Create an article</h2>
+<label>Article title</label><input id="title" placeholder="যেমন: The Lost Cities of the Indus Valley">
+<label>Category</label><select id="category"><option>History & Archaeology</option><option>Space & Universe</option><option>Science & Technology</option><option>Oceans & Earth</option><option>Nature & Wildlife</option><option>Mysteries & Investigation</option></select>
+<label>Short summary</label><textarea id="summary" style="min-height:75px" placeholder="এক বা দুই বাক্যে লেখাটির পরিচয়"></textarea>
+<label>Cover image URL (optional)</label><input id="image" type="url" placeholder="https://...">
+<label>Article content</label><textarea id="body" placeholder="প্রতিটি অনুচ্ছেদ আলাদা লাইনে লিখো।"></textarea>
+<label>Research sources (one URL per line)</label><textarea id="sources" style="min-height:75px" placeholder="https://..."></textarea>
+<div class="actions"><button class="primary" id="previewBtn">Preview article</button><button id="saveBtn">Save draft</button><button id="downloadBtn">Download HTML</button></div>
+<p class="small">Download HTML করলে একটি article file পাবে। সেটি GitHub repository-তে articles/ ফোল্ডারে যোগ করতে হবে; তারপর Library-তে লিংক দিতে হবে।</p>
+</section>
+<section class="panel"><h2>Article preview</h2><div id="preview" class="preview"><p class="small">তোমার লেখা এখানে দেখা যাবে।</p></div><div class="saved"><b>Saved drafts on this browser</b><div id="drafts" class="small">এখনো কোনো draft নেই।</div></div></section>
+</div>
+<div class="footer">Ancient Khazana · Editorial Desk Beta · For editorial use</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['title','category','summary','image','body','sources'];
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function data(){return Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]))}
+function render(){const d=data();const paragraphs=d.body.split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('');const links=d.sources.split(/\n+/).filter(Boolean).map(u=>'<li><a href="'+esc(u)+'">'+esc(u)+'</a></li>').join('');$('preview').innerHTML='<div style="font-size:10px;letter-spacing:.15em;color:#8b7950">'+esc(d.category)+'</div><h3>'+esc(d.title||'Untitled article')+'</h3><p><b>'+esc(d.summary)+'</b></p>'+(d.image?'<img src="'+esc(d.image)+'" alt="" style="width:100%;max-height:220px;object-fit:cover">':'')+paragraphs+(links?'<h4>Sources</h4><ul>'+links+'</ul>':'')}
+function allDrafts(){try{return JSON.parse(localStorage.getItem('ak-editor-drafts')||'[]')}catch(e){return []}}
+function save(){const d=data();if(!d.title){alert('আগে Article title লিখো।');return}const list=allDrafts();list.unshift({...d,savedAt:new Date().toLocaleString()});localStorage.setItem('ak-editor-drafts',JSON.stringify(list.slice(0,30)));showDrafts();alert('Draft এই browser-এ save হয়েছে।')}
+function showDrafts(){const list=allDrafts();$('drafts').innerHTML=list.length?list.map((d,i)=>'<div style="padding:8px 0;border-bottom:1px solid #ddd"><button data-load="'+i+'">Open</button>　'+esc(d.title)+' <span style="color:#888">· '+esc(d.savedAt)+'</span></div>').join(''):'এখনো কোনো draft নেই।';$('drafts').querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{const d=list[Number(b.dataset.load)];fields.forEach(k=>$(k).value=d[k]||'');render()})}
+function htmlFile(){const d=data();if(!d.title){alert('আগে Article title লিখো।');return}const paras=d.body.split(/\n+/).filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('');const sources=d.sources.split(/\n+/).filter(Boolean).map(u=>'<li><a href="'+esc(u)+'">'+esc(u)+'</a></li>').join('');const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(d.title)+' | Ancient Khazana</title><style>body{margin:0;background:#f1eee5;color:#172a23;font:16px/1.85 Georgia,serif}.wrap{max-width:820px;margin:auto;padding:35px 20px}.top{background:#102923;color:white;padding:16px;font:11px Arial}.top a{color:white;text-decoration:none}small{letter-spacing:.15em;text-transform:uppercase;color:#8b7950}h1{font-size:clamp(38px,7vw,64px);line-height:1.05}img{width:100%;max-height:430px;object-fit:cover}p{margin:20px 0}a{color:#42634f}</style></head><body><div class="top"><a href="../index.html">ANCIENT KHAZANA</a></div><main class="wrap"><small>'+esc(d.category)+'</small><h1>'+esc(d.title)+'</h1><p><b>'+esc(d.summary)+'</b></p>'+(d.image?'<img src="'+esc(d.image)+'" alt="">':'')+paras+(sources?'<h2>Sources & Further Reading</h2><ul>'+sources+'</ul>':'')+'<p><a href="../library.html">← Back to Library</a></p></main></body></html>';const blob=new Blob([html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(d.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'new-article')+'.html';a.click();URL.revokeObjectURL(a.href)}
+$('previewBtn').onclick=render;$('saveBtn').onclick=save;$('downloadBtn').onclick=htmlFile;showDrafts();
+</script>
+</body></html>
