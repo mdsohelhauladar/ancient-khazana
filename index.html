@@ -14,7 +14,75 @@
 .modal{position:fixed;inset:0;background:#061511d9;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-panel{background:var(--paper);color:var(--ink);width:min(760px,100%);max-height:90vh;overflow:auto;position:relative}.modal-panel img{width:100%;height:300px;object-fit:cover;display:block}.modal-body{padding:28px}.modal-body h2{font:500 36px 'Playfair Display';margin:10px 0}.modal-body p{font-size:13px;line-height:1.9;color:var(--muted)}.close{position:absolute;right:12px;top:12px;width:38px;height:38px;border:0;background:#102f2a;color:white;font-size:21px;cursor:pointer}.mobile-menu{display:none}
 @media(max-width:900px){.hero-grid{gap:28px}.feature-grid{grid-template-columns:1fr 1fr}.feature:first-child{grid-column:span 2}.topics{grid-template-columns:repeat(3,1fr)}.links{gap:14px}.discover-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.wrap{width:calc(100% - 32px)}.top .wrap{font-size:8px}.nav{height:69px}.links{display:none}.brand{font-size:10px}.monogram{width:34px;height:34px}.navright .primary{display:none}.hero-grid{grid-template-columns:1fr;padding:53px 0 35px;gap:27px}.hero h1{font-size:60px}.hero-image{height:250px}.ticker .wrap{font-size:7px;gap:8px}.section{padding:53px 0}.section-head{display:block}.intro{margin-top:14px}.feature-grid{grid-template-columns:1fr}.feature:first-child{grid-column:auto}.feature .photo,.feature:first-child .photo{height:220px}.explore{padding:52px 0}.discover-grid{grid-template-columns:1fr}.discover-card img{height:210px}.topics{grid-template-columns:repeat(2,1fr)}.film-grid{grid-template-columns:1fr;gap:25px}.film-image{height:230px}.mission{grid-template-columns:1fr;gap:17px}.mission blockquote{font-size:27px}.submit{display:block;padding:23px}.submit .btn{margin-top:18px}.footer-top,.footer-bottom{display:block}.footline{margin-top:22px}.footer-bottom span{display:block;margin-top:9px}.modal-panel img{height:210px}.modal-body{padding:20px}.modal-body h2{font-size:29px}}
-</style>
+
+/* LUXURY EDITORIAL ART DIRECTION */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--bg:#f1eee5;--paper:#faf8f1;--ink:#172a23;--muted:#73786e;--line:#d8d2c4;--green:#102923;--green2:#1a3930;--sage:#e6e8dc;--accent:#c4b58d;--shadow:0 22px 65px #132b2117}
+[data-theme=dark]{--bg:#101a16;--paper:#17231d;--ink:#f0eee4;--muted:#b3b5a8;--line:#35443a;--green:#0a211a;--green2:#142f25;--sage:#26392e;--accent:#c7b991;--shadow:0 22px 65px #0006}
+body{font-family:Manrope,'DM Sans',sans-serif;letter-spacing:.005em}
+.brand{letter-spacing:.22em;font-size:11px}
+.monogram{border-color:var(--accent);color:var(--accent);font-family:'Cormorant Garamond',serif;font-size:29px}
+.hero{background:radial-gradient(ellipse at 78% 30%,#29483b 0%,transparent 42%),var(--green)}
+.hero h1,.section-head h2,.feature h3,.discover-text h3,.film h2,.mission blockquote,.submit h3,.modal-body h2,.footline{font-family:'Cormorant Garamond','Playfair Display',serif}
+.hero h1{font-size:clamp(68px,8vw,112px);font-weight:500;letter-spacing:-.055em;line-height:.87}
+.hero h1 em{color:#d1c39e}
+.hero-copy>p{font-size:13px;letter-spacing:.025em}
+.hero-image{border:1px solid #c7b99166;padding:7px;height:470px}
+.hero-image img{height:100%}
+.hero-label b{font-size:31px}
+.eyebrow,.tag,.read,.btn,.ticker,.top{letter-spacing:.19em}
+.btn{border-radius:0;padding:13px 18px}
+.btn.primary{background:#bdae86;border-color:#bdae86;color:#14271f}
+.btn.primary:hover{background:#d0c29d}
+.hero .btn.primary{background:#d2c7a7;border-color:#d2c7a7;color:#14271f}
+.section{padding-top:92px;padding-bottom:92px}
+.section-head{margin-bottom:38px}
+.section-head h2{font-size:clamp(43px,5vw,64px);line-height:.98}
+.feature-grid{gap:22px}
+.feature{border:0;border-bottom:1px solid var(--line);background:transparent}
+.feature .photo{height:205px}
+.feature:first-child .photo{height:300px}
+.feature img{filter:saturate(.58) contrast(1.04)}
+.feature-content{padding:22px 5px 24px}
+.feature h3{font-size:30px;line-height:1.04}
+.feature p{font-size:11px;max-width:420px}
+.tag{color:#8b7950}
+.explore{background:var(--sage)}
+.filter{border-radius:0;letter-spacing:.08em;text-transform:uppercase}
+.filter.active,.filter:hover{background:#17382f}
+.searchbar{border-radius:0}
+.discover-grid{gap:22px}
+.discover-card{border:0;border-bottom:1px solid #bfc9bb;background:#f8f7ef}
+.discover-card img{height:205px;filter:saturate(.58) contrast(1.04)}
+.discover-text{padding:20px 19px 23px}
+.discover-text h3{font-size:26px;line-height:1.03}
+.discover-text p{font-size:11px}
+.topic{border-color:#aeb7a6}
+.topic b{font-family:'Cormorant Garamond',serif;font-size:24px}
+.film{background:radial-gradient(ellipse at 15% 20%,#294638 0%,transparent 45%),#10271f}
+.film h2{font-size:clamp(48px,6vw,72px)}
+.film-image{border:1px solid #c7b99166;padding:7px}
+.film-image img{filter:saturate(.55)}
+.play{border-color:#d3c49c;color:#e3d7b7}
+.mission blockquote{font-size:clamp(34px,4vw,48px);line-height:1.12}
+.submit{border:1px solid var(--accent);background:var(--paper);padding:42px}
+.submit h3{font-size:36px}
+.footer{background:#081b15}
+.footer .monogram{border-color:#bdae86;color:#cabb96}
+.modal-panel{border:1px solid var(--accent)}
+.modal-body h2{font-size:44px;line-height:1}
+@media(max-width:650px){
+.hero h1{font-size:67px}
+.hero-image{height:270px;padding:5px}
+.hero-label b{font-size:24px}
+.section{padding-top:62px;padding-bottom:62px}
+.feature .photo,.feature:first-child .photo{height:225px}
+.feature h3{font-size:29px}
+.discover-card img{height:220px}
+.submit{padding:26px}
+.submit h3{font-size:31px}
+}
+\n</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>AN INDEPENDENT KNOWLEDGE JOURNAL</span><span>Curiosity has no borders · Est. 2025</span></div></div>
